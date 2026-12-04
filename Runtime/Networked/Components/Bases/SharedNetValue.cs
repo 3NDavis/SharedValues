@@ -32,6 +32,9 @@ namespace SharedValues.Networked
         [field: SerializeField] protected bool checkForOwnership {get; private set;}
 
         [SerializeField] private TReference localValue;
+
+
+        public event Action<TValue> onValueChanged;
         protected TReference LocalValue => localValue;
         
         public TValue Value {get { return localValue.Value; } set { SetValue(value); }}

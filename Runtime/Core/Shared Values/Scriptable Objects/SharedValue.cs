@@ -1,0 +1,101 @@
+
+   //Copyright 2026 Ethan Davis
+
+   //Licensed under the Apache License, Version 2.0 (the "License");
+   //you may not use this file except in compliance with the License.
+   //You may obtain a copy of the License at
+   //  http://www.apache.org/licenses/LICENSE-2.0
+
+   //Unless required by applicable law or agreed to in writing, software
+   //distributed under the License is distributed on an "AS IS" BASIS,
+   //WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   //See the License for the specific language governing permissions and
+   //limitations under the License.
+   
+   
+   
+using System;
+using UnityEngine;
+
+namespace SharedValues.Core
+{
+    public abstract class SharedValue : SharedSOBase
+    {
+#if UNITY_EDITOR
+        public abstract object objValue{get;}
+#endif
+        public abstract void BroadcastValueChange();
+    }
+
+    public abstract class SharedValue<T> : SharedValue, IValueSpecialSetter<T>, IValueEventHandler<T>
+#if UNITY_EDITOR
+    , ISerializationCallbackReceiver
+#endif
+
+    {
+#if UNITY_EDITOR
+        public override object objValue => value;
+#endif
+        [SerializeField] private T value;
+        public T Value { get => value; set => SetValue(value); }
+        private void SetValue(T newValue) { value = newValue; onValueChanged?.Invoke(newValue); }
+        public void SetToDefault(){Value = default;}
+        public void SetValueWithoutNotify(T newValue) { value = newValue; }
+        public event Action<T> onValueChanged;
+
+        /// <summary>
+        /// Allows the shared value to be used in the place of a value.
+        /// </summary>
+        /// Ex sharedInt += 1 instead of sharedInt.Value += 1
+        /// <param name="sharedValue"></param>
+		public static implicit operator T( SharedValue<T> sharedValue )
+		{
+			return sharedValue.Value;
+		}
+
+        //primarily for editor usage
+        public override void BroadcastValueChange()
+        {
+            onValueChanged?.Invoke(value);
+        }
+
+        protected virtual void OnDestroy()
+        {
+            if (onValueChanged != null)
+            {
+                var invocationList = onValueChanged.GetInvocationList();
+                foreach (var invocation in invocationList)
+                {
+                    onValueChanged -= (Action<T>)invocation;
+                }
+            }
+        }
+
+        public void AddListener(Action<T> action)
+        {
+            onValueChanged += action;
+        }
+
+        public void RemoveListener(Action<T> action)
+        {
+            onValueChanged -= action;
+        }
+
+#if UNITY_EDITOR
+        [Header("Editor")]
+        [SerializeField] private bool resetToValueOnSerialize;
+        [SerializeField] private T valueToResetTo;
+        public void OnBeforeSerialize()
+        {
+        }
+
+        public void OnAfterDeserialize()
+        {
+            if (resetToValueOnSerialize)
+            {
+                value = valueToResetTo;
+            }
+        }
+#endif
+    }
+}
