@@ -7,8 +7,8 @@
             <ui:FloatField label="Step Value" value="42.2" binding-path="stepValue"/>
         </ui:VisualElement>
         <ui:VisualElement name="boolMod" style="flex-grow: 1;">
-            <ui:FloatField label="True Domain" value="42.2" binding-path="sCurveSlope" name="TrueDomain"/>
-            <ui:FloatField label="False Domain" value="42.2" binding-path="sCurveSlope" name="FalseDomain"/>
+            <ui:FloatField label="True Domain" value="42.2" binding-path="trueDomain" name="TrueDomain"/>
+            <ui:FloatField label="False Domain" value="42.2" binding-path="falseDomain" name="FalseDomain"/>
         </ui:VisualElement>
         <ui:EnumField label="Modification Type" value="Center" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" binding-path="modificationType" name="modificationType"/>
         <ui:FloatField label="S/Z Curve Slope" value="42.2" binding-path="sCurveSlope" name="sCurveSlope"/>
