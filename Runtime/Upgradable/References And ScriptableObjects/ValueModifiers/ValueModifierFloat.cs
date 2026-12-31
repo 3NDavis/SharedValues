@@ -51,7 +51,7 @@ namespace SharedValues.Upgradable
         private float GetStepped(float currentDomain, bool stepDown = false)
         {
             var step = stepDown ? -stepValue : stepValue;
-            float domain = currentDomain + stepValue;
+            float domain = currentDomain + step;
             domain = ClampDomain(domain);
 
             return domain;
