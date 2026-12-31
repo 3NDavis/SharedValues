@@ -51,7 +51,19 @@ namespace SharedValues.Upgradable
         private float GetStepped(float currentDomain, bool stepDown = false)
         {
             var step = stepDown ? -stepValue : stepValue;
-            return currentDomain + stepValue;
+            float domain = currentDomain + stepValue;
+            domain = ClampDomain(domain);
+
+            return domain;
+        }
+
+        public float ClampDomain(float domain)
+        {
+            if(MaxDomain > 0)
+                domain = Mathf.Clamp(domain, MinDomain, MaxDomain);
+            else
+                domain = Mathf.Max(domain, MinDomain);
+            return domain;
         }
 
         /// <summary> The default value of the modification, for bools 0 is false, 1 is true </summary>
