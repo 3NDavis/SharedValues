@@ -17,7 +17,7 @@
 using SharedValues.Events.Collections;
 using UnityEngine;
 
-namespace SharedValues.Samples
+namespace SharedValues.Upgradable
 {
     [CreateAssetMenu(menuName = "Shared Values/Event/Collections/Mods Domains", fileName = "SharedEvt_Collection_ModsDomainsChange_Name")]
     public class SharedModsDomainsEvent : SharedCollectionChangeEvent<string, float>

@@ -17,7 +17,7 @@
 using SharedValues.Core.Collections;
 using SharedValues.Events;
 
-namespace SharedValues.Samples
+namespace SharedValues.Upgradable
 {
     public class SharedModsDomainsEventListener : ValueEventListener<CollectionChange<string, float>, SharedModsDomainsEventReference>
     {

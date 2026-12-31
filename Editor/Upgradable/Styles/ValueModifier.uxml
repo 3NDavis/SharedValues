@@ -1,24 +1,43 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
     <ui:VisualElement style="flex-grow: 1; background-color: rgb(77, 77, 77); border-top-left-radius: 4px; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-top-right-radius: 4px; border-top-width: 6px; border-left-width: 6px; border-bottom-width: 6px; border-right-width: 6px; margin-top: 2px; margin-bottom: 2px;">
         <ui:VisualElement name="Domains" style="flex-grow: 1;">
-            <ui:FloatField label="Min Domain" value="42.2" binding-path="minDomain"/>
-            <ui:FloatField label="Max Domain" value="42.2" binding-path="maxDomain"/>
-            <ui:FloatField label="Default Domain" value="42.2" binding-path="defaultDomainValue"/>
-            <ui:FloatField label="Step Value" value="42.2" binding-path="stepValue"/>
+            <ui:Foldout text="Domain" enabled="true" view-data-key="a">
+                <ui:FloatField label="Min Domain" value="42.2" binding-path="minDomain"/>
+                <ui:FloatField label="Max Domain" value="42.2" binding-path="maxDomain"/>
+                <ui:FloatField label="Default Domain" value="42.2" binding-path="defaultDomainValue"/>
+                <ui:FloatField label="Step Value" value="42.2" binding-path="stepValue"/>
+            </ui:Foldout>
+        </ui:VisualElement>
+        <ui:VisualElement name="DomainToMod" style="flex-grow: 1;">
+            <ui:Foldout text="Domain To Mod">
+                <ui:FloatField label="Domain To Mod Mod" value="42.2" binding-path="domainToModModification"/>
+                <ui:EnumField label="Modification Type" value="Center" type="SharedValues.Upgradable.ValueModifierFloat+ModificationType, SharedValues.Upgradable" binding-path="domainToModModificationType" name="domainToModType"/>
+                <ui:FloatField label="S/Z Curve Slope" value="42.2" binding-path="domainToModSCurveSlope" name="sCurveSlope"/>
+                <uie:CurveField label="Custom Curve" value="{0,0,0,0,0,0,Free,Free,False,None};{5,8,0,0,0,0,Free,Free,False,None};{10,4,0,0,0,0,Free,Free,False,None}+(ClampForever,ClampForever)" binding-path="domainToModCustomCurve" name="animCurve"/>
+            </ui:Foldout>
         </ui:VisualElement>
         <ui:VisualElement name="boolMod" style="flex-grow: 1;">
             <ui:FloatField label="True Domain" value="42.2" binding-path="trueDomain" name="TrueDomain"/>
             <ui:FloatField label="False Domain" value="42.2" binding-path="falseDomain" name="FalseDomain"/>
         </ui:VisualElement>
-        <ui:EnumField label="Modification Type" value="Center" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" binding-path="modificationType" name="modificationType"/>
-        <ui:FloatField label="S/Z Curve Slope" value="42.2" binding-path="sCurveSlope" name="sCurveSlope"/>
-        <uie:CurveField label="Custom Curve" value="{0,0,0,0,0,0,Free,Free,False,None};{5,8,0,0,0,0,Free,Free,False,None};{10,4,0,0,0,0,Free,Free,False,None}+(ClampForever,ClampForever)" binding-path="curve" name="animCurve"/>
-        <ui:EnumField label="Vector Mod Component" value="Center" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" binding-path="vectorVariableToModify" name="vectorModType"/>
+        <ui:VisualElement name="ModToFinal" style="flex-grow: 1;">
+            <ui:EnumField label="Modification Type" value="Center" type="SharedValues.Upgradable.ValueModifierFloat+ModificationType, SharedValues.Upgradable" binding-path="modificationType" name="modificationType"/>
+            <ui:FloatField label="S/Z Curve Slope" value="42.2" binding-path="sCurveSlope" name="sCurveSlope"/>
+            <uie:CurveField label="Custom Curve" value="{0,0,0,0,0,0,Free,Free,False,None};{5,8,0,0,0,0,Free,Free,False,None};{10,4,0,0,0,0,Free,Free,False,None}+(ClampForever,ClampForever)" binding-path="curve" name="animCurve"/>
+            <ui:EnumField label="Vector Mod Component" value="Center" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" binding-path="vectorVariableToModify" name="vectorModType"/>
+        </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement style="flex-grow: 1; background-color: rgb(77, 77, 77); border-top-left-radius: 4px; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-top-right-radius: 4px; border-top-width: 6px; border-left-width: 6px; border-bottom-width: 6px; border-right-width: 6px; top: 5px; margin-top: 2px; margin-bottom: 2px;">
-        <ui:Label text="Calculation Debug Values"/>
+    <ui:VisualElement name="RuntimeDebug" style="flex-grow: 1; background-color: rgb(77, 77, 77); border-top-left-radius: 4px; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-top-right-radius: 4px; border-top-width: 6px; border-left-width: 6px; border-bottom-width: 6px; border-right-width: 6px; top: 5px; margin-top: 2px; margin-bottom: 2px;">
+        <ui:Label text="Runtime Debug Values"/>
         <ui:FloatField label="Last Domain In" value="42.2" binding-path="lastDomain" enabled="false"/>
         <ui:FloatField label="Last Value In" value="42.2" binding-path="lastValue" name="" enabled="false"/>
         <ui:FloatField label="Last Calculated Value" value="42.2" binding-path="lastOut" name="" enabled="false"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="EditorDebug" style="flex-grow: 1; background-color: rgb(77, 77, 77); border-top-left-radius: 4px; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-top-right-radius: 4px; border-top-width: 6px; border-left-width: 6px; border-bottom-width: 6px; border-right-width: 6px; top: 5px; margin-top: 2px; margin-bottom: 2px;">
+        <ui:Label text="Editor Debug Values"/>
+        <ui:FloatField label="Base Value" value="42.2" binding-path="debugBaseValue" enabled="true"/>
+        <ui:FloatField label="Domain" value="42.2" binding-path="debugDomainValue" name="" enabled="true"/>
+        <ui:FloatField label="Mod" value="42.2" binding-path="debugMod" name="" enabled="false"/>
+        <ui:FloatField label="Final" value="42.2" binding-path="debugOut" name="" enabled="false"/>
     </ui:VisualElement>
 </ui:UXML>

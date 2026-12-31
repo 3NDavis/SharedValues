@@ -48,7 +48,7 @@ namespace SharedValues.Upgradable
                     x = GetModifiedFloat(x, modificationDomain);
                     return new Vector2(x, baseValue.y);
 
-                case Vector2Value.y:
+                case Vector2Value.Y:
                     float y = baseValue.y;
                     y = GetModifiedFloat(y, modificationDomain);
                     return new Vector2(baseValue.x, y);
@@ -68,7 +68,7 @@ namespace SharedValues.Upgradable
         private enum Vector2Value
         {
             X,
-            y,
+            Y,
             XY,
             Magnitude
         }

@@ -29,18 +29,22 @@ namespace SharedValues.Upgradable.Editor
         public VisualTreeAsset propertyUXML;
 
         EnumField upgradeTypeField;
-        SerializedProperty upgradeProperty;
+        SerializedProperty domainToModTypeProp;
+        SerializedProperty modToFinalTypeProp;
 
         EnumField vectorModTypeField;
         VisualElement boolDomainFields;
-        VisualElement nonBoolDomainFields;
 
-        FloatField sCurveField;
-        CurveField animCurveField;
+        FloatField finalsCurveField;
+        CurveField finalAnimCurveField;
+
+        FloatField modsCurveField;
+        CurveField modAnimCurveField;
 
     void OnEnable()
     {
-        upgradeProperty = serializedObject.FindProperty("modificationType");
+        domainToModTypeProp = serializedObject.FindProperty("domainToModModificationType");
+        modToFinalTypeProp = serializedObject.FindProperty("modificationType");
     }
 
         public override VisualElement CreateInspectorGUI()
@@ -48,19 +52,30 @@ namespace SharedValues.Upgradable.Editor
             VisualElement myProperty = new VisualElement();
             VisualElement uxmlContent = propertyUXML.CloneTree();
 
-            sCurveField = uxmlContent.Q<FloatField>("sCurveSlope");
-            animCurveField = uxmlContent.Q<CurveField>("animCurve");
+            var DomainRoot = uxmlContent.Q<VisualElement>("Domains");
+            var DomainToModRoot = uxmlContent.Q<VisualElement>("DomainToMod");
+            var ModToFinalRoot = uxmlContent.Q<VisualElement>("ModToFinal");
 
-            upgradeTypeField = uxmlContent.Q<EnumField>("modificationType");
+            modsCurveField = DomainToModRoot.Q<FloatField>("sCurveSlope");
+            modAnimCurveField = DomainToModRoot.Q<CurveField>("animCurve");
+
+            var modsUpgradeTypeField = DomainToModRoot.Q<EnumField>("domainToModType");
+            modsUpgradeTypeField.RegisterCallback<ChangeEvent<Enum>>(ShowComplexValues);
+
+            finalsCurveField = ModToFinalRoot.Q<FloatField>("sCurveSlope");
+            finalAnimCurveField = ModToFinalRoot.Q<CurveField>("animCurve");
+
+            upgradeTypeField = ModToFinalRoot.Q<EnumField>("modificationType");
             upgradeTypeField.RegisterCallback<ChangeEvent<Enum>>(ShowComplexValues);
 
-            vectorModTypeField = uxmlContent.Q<EnumField>("vectorModType");
-            vectorModTypeField.style.display = serializedObject.targetObject is ValueModifierVector2 ? 
+
+            vectorModTypeField = ModToFinalRoot.Q<EnumField>("vectorModType");
+            vectorModTypeField.style.display = serializedObject.targetObject is ValueModifierVector2 | serializedObject.targetObject is ValueModifierVector3 ? 
                 DisplayStyle.Flex : DisplayStyle.None;
 
-            nonBoolDomainFields = uxmlContent.Q<VisualElement>("Domains");
-            nonBoolDomainFields.style.display = serializedObject.targetObject is ValueModifierBool ?
+            var isBoolHideStyle = serializedObject.targetObject is ValueModifierBool ?
                 DisplayStyle.None : DisplayStyle.Flex;
+            DomainRoot.style.display = isBoolHideStyle;
 
             boolDomainFields = uxmlContent.Q<VisualElement>("boolMod");
             boolDomainFields.style.display = serializedObject.targetObject is ValueModifierBool ? 
@@ -80,11 +95,13 @@ namespace SharedValues.Upgradable.Editor
 
         private void ShowComplexValues()
         {
-            int index = upgradeProperty.enumValueIndex; 
+            int finalTypeIndex = modToFinalTypeProp.enumValueIndex; 
+            finalsCurveField.style.display = finalTypeIndex == 8 || finalTypeIndex == 9 ? DisplayStyle.Flex : DisplayStyle.None;
+            finalAnimCurveField.style.display = finalTypeIndex == 10 ? DisplayStyle.Flex : DisplayStyle.None;
 
-            sCurveField.style.display = index == 6 || index == 7 ? DisplayStyle.Flex : DisplayStyle.None;
-
-            animCurveField.style.display = index == 8 ? DisplayStyle.Flex : DisplayStyle.None;
+            int modTypeIndex = domainToModTypeProp.enumValueIndex;
+            modsCurveField.style.display = modTypeIndex == 8 || modTypeIndex == 9 ? DisplayStyle.Flex : DisplayStyle.None;
+            modAnimCurveField.style.display = modTypeIndex == 10 ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }
 }
