@@ -20,7 +20,6 @@ namespace SharedValues.Core
 {
     public interface IValueEventHandler<T>
     {
-        public event Action<T> onValueChanged;
         public void AddListener(Action<T> action);
         public void RemoveListener(Action<T> action);
     }
