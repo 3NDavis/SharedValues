@@ -146,9 +146,13 @@ namespace SharedValues.Upgradable
                     return Mathf.Pow(modificationValue, value);
 
                 case ModificationType.logBaseModToValue:
+                    if(modificationValue == 1| value == 1)
+                        return 0;
                     return Mathf.Log(value, modificationValue);
-
+                    
                 case ModificationType.logBaseValueToMod:
+                    if(modificationValue == 1| value == 1)
+                        return 0;
                     return Mathf.Log(modificationValue, value);
 
                 case ModificationType.replace:
