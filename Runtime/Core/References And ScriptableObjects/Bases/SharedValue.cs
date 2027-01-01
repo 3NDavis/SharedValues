@@ -22,7 +22,7 @@ namespace SharedValues.Core
     public abstract class SharedValue : SharedSOBase
     {
         public abstract object objValue{get;}
-        public abstract void BoxValueFromObject(object objValue);
+        public abstract void BoxValueFromObject(object objValue, bool notifify);
         public abstract void BroadcastValueChange();
     }
 
@@ -33,9 +33,16 @@ namespace SharedValues.Core
 
     {
         public override object objValue => value;
-        public override void BoxValueFromObject(object objValue)
+        public override void BoxValueFromObject(object objValue, bool notify)
         {
-            value = (T)objValue;
+            #if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"Boxed {name}'s value, this should not be done often, use Value if you can");
+            #endif
+            if (notify)
+                SetValue((T)objValue);
+            else
+                SetValueWithoutNotify((T)objValue);
+
         }
         [SerializeField] private T value;
         public T Value { get => value; set => SetValue(value); }
