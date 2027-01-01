@@ -21,9 +21,8 @@ namespace SharedValues.Core
 {
     public abstract class SharedValue : SharedSOBase
     {
-#if UNITY_EDITOR
         public abstract object objValue{get;}
-#endif
+        public abstract void BoxValueFromObject(object objValue);
         public abstract void BroadcastValueChange();
     }
 
@@ -33,9 +32,11 @@ namespace SharedValues.Core
 #endif
 
     {
-#if UNITY_EDITOR
         public override object objValue => value;
-#endif
+        public override void BoxValueFromObject(object objValue)
+        {
+            value = (T)objValue;
+        }
         [SerializeField] private T value;
         public T Value { get => value; set => SetValue(value); }
         private void SetValue(T newValue) { value = newValue; onValueChange?.Invoke(newValue); }
